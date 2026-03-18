@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <title>Palaute</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<% if (!lahetetty) { %>
+ <div class="card">
+    <h1>Anna palautetta</h1>
+
+    <form action="/palaute" method="POST">
+        <div>
+            <label>Nimi:</label><br>
+            <input type="text" name="nimi" required>
+        </div>
+
+        <div>
+            <label>Sähköposti:</label><br>
+            <input type="email" name="sahkoposti" required>
+        </div>
+
+        <div>
+            <label>Palaute:</label><br>
+            <textarea name="palaute" rows="5" cols="40" required></textarea>
+        </div>
+
+        <br>
+        <button type="submit">Lähetä</button>
+    </form>
+</div>
+
+<% } else { %>
+
+<div class="kiitos">
+    <h1>Kiitos palautteestasi, <%= nimi %>!</h1>
+    <p>
+        Otamme sinuun tarvittaessa yhteyttä sähköpostitse osoitteeseen
+        <strong><%= sahkoposti %></strong>.
+    </p>
+</div>
+
+<% } %>
+
+
+
+</body>
+</html>
